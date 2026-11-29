@@ -172,8 +172,8 @@
     font-size: 20px; font-weight: 600; line-height: 1.2;
     letter-spacing: -0.02em; margin-bottom: 10px;
   }
-  .hv-h em { color: var(--accent); font-weight: 700; }
-  .hv-p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; max-width: 46ch; margin-bottom: 20px; }
+  .hv-h em { color: var(--accent); font-style: italic; font-weight: 600; }
+  .hv-p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; max-width: 46ch; margin-bottom: 14px; }
   .hv-card { border-top: 1px solid var(--rule); padding: 12px 0; }
   .hv-tag {
     font-family: var(--mono); font-size: 9px; letter-spacing: 0.10em;
@@ -201,6 +201,40 @@
   }
   .hv-cursor { width: 1px; height: 11px; background: var(--accent); animation: blink 1s steps(2) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
+
+  .hv-side { display: flex; flex-direction: column; }
+  .hv-side-foot {
+    margin-top: auto; padding: 12px 6px 0; border-top: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 9px; color: var(--ink-muted); letter-spacing: 0.04em; white-space: nowrap;
+  }
+  .hv-chips { display: flex; gap: 4px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }
+  .hv-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; color: var(--ink-muted);
+  }
+  .hv-chip.on { background: var(--paper-deep); color: var(--ink); font-weight: 500; }
+  .hv-chip i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .hv-chip.on i { background: var(--alert); }
+  .hv-chip.muted i { background: var(--ink-muted); }
+  .hv-chip b { font-family: var(--mono); font-size: 9px; font-weight: 400; color: var(--ink-muted); }
+  .hv-card { border-top: none; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+  .hv-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hv-card-head .hv-tag { white-space: nowrap; flex: none; }
+  .hv-card-head .hv-meta { min-width: 0; }
+  .hv-meta { font-family: var(--mono); font-size: 9px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hv-card-title em { color: var(--accent); font-style: italic; }
+  .hv-from { margin-top: 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+  .hv-from-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); padding: 6px 10px 0; }
+  .hv-from-row { padding: 5px 10px 7px; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
+  .hv-from-row + .hv-from-row { border-top: 1px solid var(--rule); }
+  .hv-from-row strong { color: var(--ink); font-weight: 500; }
+  .hv-from-row .m { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); display: block; }
+  .hv-dismiss { margin-top: 8px; display: inline-block; font-size: 10px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink-soft); background: var(--paper); }
+  .hv-chat-head { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .hv-chat-head svg { width: 14px; height: 14px; }
+  .hv-suggest { margin-top: auto; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+  .hv-suggest span { font-size: 10px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 9px; }
+  .hv-chat-input { margin-top: 0; }
 
   /* ─── Section scaffolding ─── */
   section.bloc { padding: 120px 0; border-bottom: 1px solid var(--rule); }
@@ -405,38 +439,55 @@
         <div class="hv-side">
           <div class="hv-label">Today</div>
           <div class="hv-item active"><span class="hv-dot"></span>Daily Briefing</div>
-          <div class="hv-item">Drafts · 7</div>
-          <div class="hv-item">Ask Koa</div>
           <div class="hv-label">Portfolio</div>
-          <div class="hv-item">Properties · 12</div>
-          <div class="hv-item">Tenants · 184</div>
+          <div class="hv-item">Properties</div>
+          <div class="hv-item">Units</div>
+          <div class="hv-item">Tenants</div>
           <div class="hv-item">Leases</div>
           <div class="hv-item">Financials</div>
           <div class="hv-label">Intelligence</div>
           <div class="hv-item">Market Signal</div>
           <div class="hv-item">Lease Roll</div>
+          <div class="hv-side-foot">12 properties · 186 units</div>
         </div>
         <div class="hv-main">
-          <div class="hv-eye">Wed · Apr 15 · 06:42 AM</div>
-          <div class="hv-h">Quiet week so far — but <em>three things</em> want your attention today.</div>
-          <div class="hv-p">I reviewed AppFolio, your inbox, and yesterday's market news overnight. Two tenants need replies (drafts ready), one lease renewal is approaching its window.</div>
-          <div class="hv-card">
-            <span class="hv-tag action">Draft ready</span>
-            <div class="hv-card-title">Hayes Legal wants to extend — their offer is under your threshold.</div>
-            <div class="hv-card-body">Counter drafted at $42.50 with TI concession. Cites March Cushman comp at $43.80.</div>
+          <div class="hv-eye">Generated Wednesday, April 15 at 5:00 AM</div>
+          <div class="hv-h"><em>14 open items</em> in AppFolio need attention.</div>
+          <div class="hv-p" style="max-width: none">3 urgent today, 5 this week, 4 this quarter and 2 opportunities.</div>
+          <div class="hv-chips">
+            <span class="hv-chip on"><i></i>Urgent <b>3</b></span>
+            <span class="hv-chip"><i></i>This week <b>5</b></span>
+            <span class="hv-chip"><i></i>This quarter <b>4</b></span>
+            <span class="hv-chip muted"><i></i>Opportunities <b>2</b></span>
           </div>
           <div class="hv-card">
-            <span class="hv-tag urgent">Urgent</span>
-            <div class="hv-card-title">HVAC at Meridian tripped overnight — vendor already dispatched.</div>
-            <div class="hv-card-body">Pending your approval on the $340 service call.</div>
+            <div class="hv-card-head"><span class="hv-tag urgent">Expired leases</span><span class="hv-meta">412 Harbor Way · Hayes Legal · +1 more</span></div>
+            <div class="hv-card-title">Hayes Legal and Corbin Dental: <em>leases ended without a renewal</em></div>
+            <div class="hv-card-body">Both are now month-to-month. Confirm terms or send a renewal offer.</div>
+            <div class="hv-from">
+              <div class="hv-from-label">From AppFolio</div>
+              <div class="hv-from-row"><strong>Hayes Legal</strong> · 412 Harbor Way, Suite 300<span class="m">Lease ended: Mar 31 | 15 days ago</span>→ Confirm month-to-month or send renewal offer</div>
+              <div class="hv-from-row"><strong>Corbin Dental</strong> · 88 Meridian Ave, Unit B<span class="m">Lease ended: Apr 2 | 13 days ago</span>→ Confirm month-to-month or send renewal offer</div>
+            </div>
+            <span class="hv-dismiss">Dismiss</span>
+          </div>
+          <div class="hv-card">
+            <div class="hv-card-head"><span class="hv-tag urgent">Overdue maintenance</span><span class="hv-meta">88 Meridian Ave · WO #2214-1 — HVAC</span></div>
+            <div class="hv-card-title">Meridian HVAC: <em>work order open 21 days</em></div>
+            <div class="hv-card-body">The vendor hasn't confirmed a visit. Escalate or reassign.</div>
           </div>
         </div>
         <div class="hv-chat">
-          <div class="hv-msg a">Morning. Three items look time-sensitive today — the Hayes renewal, Meridian HVAC, and a comp worth seeing before your 10 AM.</div>
-          <div class="hv-msg u">On Hayes — soften the counter. I don't want to lose them.</div>
-          <div class="hv-msg a">Got it. Revised draft ready — framed as partnership, landing at $41.50 with TI allowance.</div>
+          <div class="hv-chat-head"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 38 L52 46 L52 50 L32 58 L12 50 L12 46 Z" fill="#EFEFEC" stroke="#232323" stroke-width="3" stroke-linejoin="round"/><path d="M32 24 L52 32 L52 36 L32 44 L12 36 L12 32 Z" fill="#A8C684" stroke="#232323" stroke-width="3" stroke-linejoin="round"/><path d="M32 10 L52 18 L52 22 L32 30 L12 22 L12 18 Z" fill="#4F7A28" stroke="#232323" stroke-width="3" stroke-linejoin="round"/></svg>Koa</div>
+          <div class="hv-msg a">Hello, how can I help you?</div>
+          <div class="hv-msg u">Which expired leases have been pending the longest?</div>
+          <div class="hv-msg a">Hayes Legal — 15 days on month-to-month at 412 Harbor Way. Corbin Dental is next at 13 days. Want me to draft a renewal offer for Hayes?</div>
+          <div class="hv-suggest">
+            <span>What's the status of the Meridian work order?</span>
+            <span>Which leases expire this quarter?</span>
+          </div>
           <div class="hv-chat-input">
-            Ask Koa<span class="hv-cursor"></span>
+            Ask Koa, or refine a draft…<span class="hv-cursor"></span>
           </div>
         </div>
       </div>
@@ -456,7 +507,7 @@
       <div class="cap">
         <div class="num">01 / Briefing</div>
         <h3>A prioritized read of your portfolio, <em>every morning.</em></h3>
-        <p>Koa pulls AppFolio nightly, cross-references your inbox, lease documents, and local market data, and tells you what needs attention — organized by urgent, this week, this quarter, and proactive opportunities.</p>
+        <p>Koa pulls AppFolio nightly, cross-references your inbox, lease documents, and local market data, and tells you what needs attention — organized by urgent, this week, this quarter, and opportunities.</p>
         <div class="detail">Pulls from · AppFolio · Gmail / Outlook / M365 · OneDrive leases · Zillow</div>
       </div>
       <div class="cap">
@@ -516,7 +567,7 @@
         <div class="flow-outputs">
           <div class="output-box">
             <div class="t">Your briefing</div>
-            <div class="s">urgent · this week · quarterly · proactive opportunities</div>
+            <div class="s">urgent · this week · this quarter · opportunities</div>
           </div>
           <div class="output-box">
             <div class="t">Your drafts</div>
