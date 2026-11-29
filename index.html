@@ -110,7 +110,7 @@
     max-width: 540px; margin-bottom: 36px;
   }
   .hero-lede strong { color: var(--ink); font-weight: 500; }
-  .hero-cta { display: flex; gap: 12px; align-items: center; margin-bottom: 48px; }
+  .hero-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 48px; }
   .hero-cta .note { font-size: 12px; color: var(--ink-muted); font-family: var(--mono); }
   .hero-partners {
     display: flex; align-items: center; gap: 28px;
@@ -218,7 +218,7 @@
   .bloc-header { margin-bottom: 56px; }
 
   /* ─── Capabilities ─── */
-  .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .capabilities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .cap { padding: 28px 0; border-top: 2px solid var(--ink); }
   .cap .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.10em; color: var(--ink-muted); margin-bottom: 14px; }
   .cap h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
@@ -240,7 +240,7 @@
     background: var(--paper-deep); border-radius: 8px; border: 1px solid var(--rule);
     padding: 32px; min-height: 380px; display: flex; flex-direction: column;
   }
-  .flow-sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .flow-sources { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
   .source-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; text-align: center; }
   .source-box .name { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
   .source-box .meta { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); }
@@ -261,7 +261,7 @@
   .flow-koa svg { width: 20px; height: 20px; }
   .flow-koa .t { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
   .flow-outputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
-  .output-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; }
+  .output-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; text-align: center; }
   .output-box .t { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
   .output-box .s { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); }
 
@@ -278,8 +278,10 @@
   }
   .quote-person .name { font-weight: 500; font-size: 14px; }
   .quote-person .role { font-size: 11px; color: var(--ink-muted); font-family: var(--mono); margin-top: 2px; }
+  .testimonial-cta { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .testimonial-cta .nudge { font-size: 15px; color: var(--ink-soft); max-width: 36ch; }
 
-  /* ─── Design partners CTA ─── */
+  /* ─── Early access CTA ─── */
   .cta-block {
     background: var(--ink); color: var(--paper); border-radius: 8px;
     padding: 72px 64px; margin: 40px 0 60px;
@@ -331,6 +333,9 @@
     .cta-block { grid-template-columns: 1fr; gap: 48px; padding: 56px 40px; }
     .cta-block h2 { font-size: 40px; }
   }
+  @media (max-width: 1024px) {
+    .capabilities { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 768px) {
     .wrap { padding: 0 24px; }
     nav.site .inner { padding: 14px 24px; gap: 16px; }
@@ -362,11 +367,11 @@
     <div class="nav-links">
       <a href="#what">What it does</a>
       <a href="#how">How it works</a>
-      <a href="#partners">Design partners</a>
+      <a href="#apply">Early access</a>
     </div>
     <div class="nav-cta">
-      <span class="beta-pill">Beta · Invite only</span>
-      <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent">Apply</a>
+      <span class="beta-pill">Early access · 2026</span>
+      <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent">Get access</a>
     </div>
   </div>
 </nav>
@@ -376,23 +381,16 @@
   <div class="wrap">
     <div class="eyebrow"><span class="line"></span> AI for commercial property owners</div>
     <h1 class="hero-title">Your portfolio, <em>properly</em> run.</h1>
-    <p class="hero-lede">It reads your data overnight, drafts replies in your voice, and briefs you each morning on what actually needs your attention — across today, this week, and this quarter.</p>
+    <p class="hero-lede">Stop starting your day in AppFolio. Koa reads your data overnight, drafts replies in your voice, and briefs you each morning on what actually needs your attention — so you stay the operator, not the inbox.</p>
     <div class="hero-cta">
       <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn primary large">
-        Apply for design partner access
+        Get early access
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <span class="note">3 slots for Q3 · lifetime discount + priority support</span>
+      <!-- TODO: replace href with Calendly or cal.com link -->
+      <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn large">Schedule a call →</a>
+      <span class="note">Free now · founding price locked in for life</span>
     </div>
-    <div class="hero-partners">
-      <span class="hero-partners-label">Built with</span>
-      <div class="partner-names">
-        <span>Pacific Gateway Properties</span>
-        <span class="partner-sep">/</span>
-        <span class="partner-meta">and three more in Q3</span>
-      </div>
-    </div>
-
     <!-- Product screenshot -->
     <div class="hero-visual">
       <div class="window-chrome">
@@ -452,15 +450,15 @@
   <div class="wrap">
     <div class="bloc-header">
       <div class="bloc-eyebrow">What it does</div>
-      <h2 class="bloc-title">Three things, <em>done well.</em></h2>
+      <h2 class="bloc-title">Built for how you <em>actually work.</em></h2>
       <p class="bloc-lede">Koa isn't trying to replace AppFolio. It sits above it — turning your operational data into daily leverage.</p>
     </div>
     <div class="capabilities">
       <div class="cap">
         <div class="num">01 / Briefing</div>
         <h3>A prioritized read of your portfolio, <em>every morning.</em></h3>
-        <p>Koa pulls AppFolio nightly, cross-references your inbox and public market signals, and tells you what needs attention — organized by urgent, this week, this quarter, and opportunistic.</p>
-        <div class="detail">Pulls from · AppFolio · Gmail / Outlook · Bisnow · Cushman · CBRE</div>
+        <p>Koa pulls AppFolio nightly, cross-references your inbox, lease documents, and local market data, and tells you what needs attention — organized by urgent, this week, this quarter, and proactive opportunities.</p>
+        <div class="detail">Pulls from · AppFolio · Gmail / Outlook / M365 · OneDrive leases · Zillow</div>
       </div>
       <div class="cap">
         <div class="num">02 / Drafts</div>
@@ -473,6 +471,12 @@
         <h3>A conversation, <em>when you need one.</em></h3>
         <p>Ask it anything — "summarize last month's collections," "draft renewal outreach for Q3 expiries," "what did Bright Dental email about in March?" It answers with citations you can click.</p>
         <div class="detail">Every answer sourced · audit trail by design</div>
+      </div>
+      <div class="cap">
+        <div class="num">04 / Schedules & Workflows</div>
+        <h3>Your playbooks, <em>running automatically.</em></h3>
+        <p>Schedule any report on a recurring cadence — delinquency every Monday, vacancy summary the first of each month. Store your team's standard processes so Koa follows them without being asked.</p>
+        <div class="detail">Recurring reports · one-time scheduled · saved team playbooks</div>
       </div>
     </div>
   </div>
@@ -496,7 +500,7 @@
         <div class="how-step" data-step="1">
           <div class="num">Step 02</div>
           <h4>Nightly sync & analysis</h4>
-          <p>Every night at 2 AM, Koa pulls the day's ledger, communications, and public market signals for your submarkets.</p>
+          <p>Every night, Koa pulls the day's ledger, your inbox, your lease documents, and local market signals — ready to brief you before you open your email.</p>
         </div>
         <div class="how-step" data-step="2">
           <div class="num">Step 03</div>
@@ -506,14 +510,14 @@
         <div class="how-step" data-step="3">
           <div class="num">Step 04</div>
           <h4>You stay the operator</h4>
-          <p>Koa never sends on your behalf, never commits cash, never commits you to a lease term. It drafts. You decide.</p>
+          <p>Koa never sends on your behalf, never spends your money, never locks you into a lease term. It drafts. You decide.</p>
         </div>
       </div>
       <div class="how-visual">
         <div class="flow-outputs">
           <div class="output-box">
             <div class="t">Your briefing</div>
-            <div class="s">prioritized · cited · 4 horizons</div>
+            <div class="s">urgent · this week · quarterly · proactive opportunities</div>
           </div>
           <div class="output-box">
             <div class="t">Your drafts</div>
@@ -540,8 +544,12 @@
             <div class="meta">12mo history</div>
           </div>
           <div class="source-box">
+            <div class="name">Leases</div>
+            <div class="meta">OneDrive</div>
+          </div>
+          <div class="source-box">
             <div class="name">Market</div>
-            <div class="meta">Bisnow · CBRE</div>
+            <div class="meta">Zillow</div>
           </div>
         </div>
       </div>
@@ -553,41 +561,46 @@
 <section class="bloc" style="padding: 100px 0; background: var(--paper-deep);">
   <div class="wrap">
     <div class="testimonial">
-      <div class="bloc-eyebrow">Beta, week 6</div>
-      <p class="quote">"It's the first thing I read in the morning. It sees <em>things I'd miss</em> — and writes emails that sound like me, which still surprises me."</p>
+      <p class="quote">"It's the first thing I read in the morning. It sees <em>things I'd miss</em> — and writes emails I would have written myself."</p>
       <div class="quote-attr">
         <div class="quote-avatar">KS</div>
         <div class="quote-person">
           <div class="name">Kevin Sakimoto</div>
-          <div class="role">Principal Owner, Pacific Gateway Properties · 200+</div>
+          <div class="role">Principal Owner, Pacific Gateway Properties · 200+ units</div>
         </div>
+      </div>
+      <div class="testimonial-cta">
+        <p class="nudge">Ready to see it on your portfolio?</p>
+        <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn primary">Get early access →</a>
+        <!-- TODO: replace href with Calendly or cal.com link -->
+        <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn">Schedule a call</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DESIGN PARTNERS CTA -->
+<!-- EARLY ACCESS CTA -->
 <section class="bloc" id="partners" style="padding: 60px 0 120px; border-bottom: none;">
   <div class="wrap">
     <div class="cta-block" id="apply">
       <div>
-        <div class="bloc-eyebrow">Design partners · Q3</div>
-        <h2>Help us build the <em>operator's tool</em> we wish existed.</h2>
+        <div class="bloc-eyebrow">Early access · 2026</div>
+        <h2>The operating advantage your competitors <em>don't have yet.</em></h2>
       </div>
       <div class="rhs">
-        <p>We're bringing on three more owner-operators this quarter. You'll shape the product directly — weekly calls with the team, direct line to the founders, first access to everything.</p>
+        <p>We're onboarding owner-operators now. Get the full product free during beta — and lock in founding pricing before we launch publicly.</p>
         <ul>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            3+ properties, 50–500 units, on AppFolio
+            Best fit: 3+ properties, 50–500 units, on AppFolio
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Free for the duration of beta
+            Free during beta — no credit card, no commitment
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Lifetime discount after launch — locked in at signup
+            Founding price locked at signup — forever
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -595,13 +608,14 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Direct input on roadmap
+            Early access to new features before general release
           </li>
         </ul>
-        <p class="founder-note">We're Productive Studio. We built Koa because we kept watching capable operators lose hours to their inbox and miss things that cost them money. We're building the tool we wish existed — and we want to build it with you.</p>
+        <p class="founder-note">We're <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. We built Koa because we kept watching capable operators lose hours to their inbox and miss things that cost them money. It's live, it's working, and we want it in your hands.</p>
         <div class="cta-buttons">
-          <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent large">Apply in 2 minutes →</a>
-          <!-- TODO: add Calendly or cal.com link here -->
+          <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent large">Get early access →</a>
+          <!-- TODO: replace href with Calendly or cal.com link -->
+          <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn ghost large">Schedule a call</a>
         </div>
       </div>
     </div>
@@ -614,7 +628,7 @@
     <div class="faq">
       <div class="faq-intro">
         <div class="bloc-eyebrow">Common questions</div>
-        <h2>Things early operators ask.</h2>
+        <h2>Things operators ask before signing up.</h2>
       </div>
       <div class="faq-list">
         <div class="faq-item open">
@@ -635,11 +649,11 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">Why AppFolio only? <span class="faq-plus">+</span></div>
-          <p class="faq-a">For beta, we're going deep on one system. Yardi, MRI, and Buildium support are on the roadmap for H2.</p>
+          <p class="faq-a">We're going deep on one system first. Yardi, MRI, and Buildium support are on the roadmap for 2027.</p>
         </div>
         <div class="faq-item">
           <div class="faq-q">What does Koa cost? <span class="faq-plus">+</span></div>
-          <p class="faq-a">Beta is free for design partners, with a lifetime discount locked in at launch. Pricing will be announced when we exit beta. Design partners always pay less — that's the deal.</p>
+          <p class="faq-a">Free during early access — no credit card required. Pricing launches with the public release. Operators who sign up now lock in founding pricing permanently. That price will never go up for you.</p>
         </div>
       </div>
     </div>
@@ -659,12 +673,12 @@
           </svg>
           <span class="brand-text" style="font-size: 16px;">Koa</span>
         </a>
-        <p class="footer-lede">AI for owner-operators of commercial property. Built by Productive Studio. In private beta.</p>
+        <p class="footer-lede">AI for owner-operators of commercial property. Built by <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. Now in early access.</p>
       </div>
       <div class="footer-col">
         <h5>Product</h5>
         <a href="#">Koa</a>
-        <a href="https://tally.so/r/EkvaQo" target="_blank">Join the beta</a>
+        <a href="https://tally.so/r/EkvaQo" target="_blank">Get early access</a>
       </div>
       <div class="footer-col">
         <h5>Legal</h5>
@@ -674,7 +688,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Productive Studio</span>
+      <span>© 2026 <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a></span>
       <span>koa.works</span>
     </div>
   </div>
