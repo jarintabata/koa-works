@@ -106,6 +106,29 @@
     flex-shrink: 0; margin-top: 1px;
   }
   .sec strong { color: var(--ink); font-weight: 500; }
+
+  /* Table layout for structured sections */
+  .sec-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .sec-table th {
+    text-align: left; font-size: 10px; font-family: var(--mono);
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted);
+    padding: 0 16px 10px 0; border-bottom: 1px solid var(--rule); font-weight: 500;
+  }
+  .sec-table td {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.6;
+    padding: 14px 16px 14px 0; vertical-align: top;
+    border-bottom: 1px solid var(--paper-deep);
+  }
+  .sec-table td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; width: 160px; }
+  .sec-table tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px;
+    padding: 2px 7px; border-radius: 3px; margin-top: 4px;
+    background: var(--paper-deep); border: 1px solid var(--rule);
+    color: var(--ink-muted); letter-spacing: 0.05em;
+  }
+  .tag.never { background: #FFF3F3; border-color: #FFCDD2; color: #B71C1C; }
+  .tag.read-only { background: #F1F8E9; border-color: #C5E1A5; color: #33691E; }
   .contact-box {
     margin-top: 20px; padding: 24px 28px;
     background: var(--paper-deep); border: 1px solid var(--rule); border-radius: 6px;
@@ -180,11 +203,28 @@
           <div class="sec-eyebrow">Permissions</div>
           <h2>What we access — and how</h2>
           <p>Koa connects to three systems. In each case, we request the minimum permissions needed to do the job.</p>
-          <ul>
-            <li><strong>AppFolio</strong> — read-only access via AppFolio's own data API (available on Plus and Max plans). We read leases, rent rolls, work orders, payments, and tenant records. We cannot modify AppFolio data, create charges, or take any action in AppFolio on your behalf.</li>
-            <li><strong>Email (Gmail, Outlook, Microsoft 365)</strong> — we read your team's sent mail to learn each person's writing style, and we read incoming mail to identify items that need a reply. We write drafts to each person's Drafts folder. We do not read mail in other folders, delete mail, or send anything.</li>
-            <li><strong>OneDrive</strong> — we read lease documents (PDF and Word files) from a folder you specify, to extract lease terms and dates. We do not read or write anything outside that folder.</li>
-          </ul>
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>What we access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AppFolio<br><span class="tag read-only">Read-only</span></td>
+                <td>Leases, rent rolls, work orders, payments, and tenant records via AppFolio's own data API (requires Plus or Max plan). We cannot modify AppFolio data, create charges, or take any action in AppFolio on your behalf.</td>
+              </tr>
+              <tr>
+                <td>Email<br><span class="tag">Drafts only</span></td>
+                <td>We read sent mail to learn each person's writing style, and incoming mail to identify items that need a reply. We write drafts to each person's Drafts folder only. We do not read mail in other folders, delete mail, or send anything.</td>
+              </tr>
+              <tr>
+                <td>OneDrive<br><span class="tag read-only">Read-only</span></td>
+                <td>Lease documents (PDF and Word files) from a folder you specify, to extract lease terms and dates. We do not read or write anything outside that folder.</td>
+              </tr>
+            </tbody>
+          </table>
           <p>All connections use OAuth — we never ask for or store your passwords.</p>
         </div>
 
@@ -213,12 +253,32 @@
           <div class="sec-eyebrow">Autonomy constraints</div>
           <h2>What Koa never does</h2>
           <p>Koa is designed to advise, not to act. These are hard constraints, not settings that can be turned off.</p>
-          <ul>
-            <li><strong>Koa never sends email on your behalf.</strong> Every draft waits in your team's Drafts folder for a person to review and send.</li>
-            <li><strong>Koa never modifies AppFolio.</strong> It has read-only access. It cannot create charges, update lease terms, or take any action in your property management system.</li>
-            <li><strong>Koa never approves vendor payments or work orders.</strong> It surfaces them for your team to act on.</li>
-            <li><strong>Koa never shares data between firms.</strong> No benchmarking, no aggregated insights sold to third parties, no cross-firm visibility.</li>
-          </ul>
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Send email<br><span class="tag never">Never</span></td>
+                <td>Every draft waits in your team's Drafts folder for a person to review and send. Koa cannot send anything autonomously.</td>
+              </tr>
+              <tr>
+                <td>Modify AppFolio<br><span class="tag never">Never</span></td>
+                <td>Koa has read-only access. It cannot create charges, update lease terms, or take any action in your property management system.</td>
+              </tr>
+              <tr>
+                <td>Approve payments<br><span class="tag never">Never</span></td>
+                <td>Vendor payments and work orders are surfaced for your team to act on. Koa has no ability to approve or initiate them.</td>
+              </tr>
+              <tr>
+                <td>Share your data<br><span class="tag never">Never</span></td>
+                <td>Your data is never shared with other firms, used for benchmarking, or sold to third parties.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="sec" id="retention">
