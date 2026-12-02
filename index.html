@@ -335,6 +335,25 @@
   }
   .cta-block ul li svg { width: 13px; height: 13px; color: var(--accent-soft); flex-shrink: 0; }
   .cta-block .cta-buttons { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .pricing-card {
+    border: 1px solid rgba(247,247,245,0.18); border-radius: 6px;
+    overflow: hidden; margin-top: 4px;
+  }
+  .pricing-row {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px;
+    padding: 14px 18px; border-bottom: 1px solid rgba(247,247,245,0.1);
+    align-items: baseline;
+  }
+  .pricing-row:last-child { border-bottom: none; }
+  .pricing-label {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: rgba(247,247,245,0.45); padding-top: 2px;
+  }
+  .pricing-value { font-size: 14px; color: var(--paper); line-height: 1.5; }
+  .pricing-value strong { font-size: 15px; font-weight: 500; color: var(--paper); }
+  .pricing-value small { display: block; font-size: 12px; color: rgba(247,247,245,0.5); margin-top: 1px; }
+  .pricing-value a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .pricing-note { font-size: 12px; color: rgba(247,247,245,0.4); font-family: var(--mono); margin-top: 10px; }
   .founder-note {
     font-size: 13px; line-height: 1.65; color: rgba(247,247,245,0.55);
     border-top: 1px solid rgba(247,247,245,0.12); padding-top: 20px; margin-top: 4px;
@@ -385,6 +404,8 @@
     .capabilities { grid-template-columns: 1fr; gap: 0; }
     .faq { grid-template-columns: 1fr; gap: 32px; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .pricing-row { grid-template-columns: 1fr; gap: 4px; }
+    .pricing-label { padding-top: 0; }
   }
 </style>
 </head>
@@ -658,17 +679,34 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Free for 60 days — no credit card, no commitment
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Founding rate for the first 10 firms: $0.35 per unit a month, locked for as long as you stay (portfolios up to 2,000 units)
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Best fit: management firms, mostly commercial, on AppFolio Plus or Max
           </li>
         </ul>
+        <div class="pricing-card">
+          <div class="pricing-row">
+            <div class="pricing-label">First 60 days</div>
+            <div class="pricing-value"><strong>Free.</strong> No credit card.</div>
+          </div>
+          <div class="pricing-row">
+            <div class="pricing-label">Founding rate · first 10 firms</div>
+            <div class="pricing-value">
+              <strong>$0.35 per unit / month</strong>
+              <small>$175 minimum · locked as long as you stay</small>
+            </div>
+          </div>
+          <div class="pricing-row">
+            <div class="pricing-label">Standard</div>
+            <div class="pricing-value">
+              $0.50 per unit / month
+              <small>$250 minimum</small>
+            </div>
+          </div>
+          <div class="pricing-row">
+            <div class="pricing-label">Over 2,000 units</div>
+            <div class="pricing-value"><a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener">Talk to us</a></div>
+          </div>
+        </div>
+        <p class="pricing-note">Units as counted in AppFolio. Example: a 900-unit firm pays $315 a month at the founding rate.</p>
         <p class="founder-note">We're <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. We built Koa because we kept watching capable property managers lose hours to their inbox and miss things that cost them money. It's live with our initial customer partners, and we're ready for a few more teams.</p>
         <div class="cta-buttons">
           <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent large">Get set up free →</a>
@@ -713,7 +751,7 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">What does Koa cost? <span class="faq-plus">+</span></div>
-          <p class="faq-a">Free for your first 60 days, no credit card required. After that, the first 10 firms pay a founding rate of $0.35 per unit a month ($175 minimum), which never goes up for as long as they stay. The standard price is $0.50 per unit a month, with a $250 minimum. Units are counted the way AppFolio counts them. Managing more than 2,000 units? Talk to us about pricing for your portfolio.</p>
+          <p class="faq-a">Free for your first 60 days. After that, see <a href="#apply" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">pricing above</a>: founding firms pay $0.35 per unit a month, locked for as long as they stay.</p>
         </div>
       </div>
     </div>
