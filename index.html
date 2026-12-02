@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Koa — Your portfolio, properly run.</title>
-<meta name="description" content="Koa reads your AppFolio data overnight, drafts replies in your voice, and briefs you each morning on what actually needs your attention.">
-<meta property="og:title" content="Koa — Your portfolio, properly run.">
-<meta property="og:description" content="AI for owner-operators of commercial property. Koa reads your data overnight, drafts replies in your voice, and briefs you each morning on what needs attention.">
+<title>Koa — Stop wondering what you missed.</title>
+<meta name="description" content="Koa is an AI chief of staff for property management teams. It reads your property data overnight and briefs each manager every morning on what needs attention.">
+<meta property="og:title" content="Koa — Stop wondering what you missed.">
+<meta property="og:description" content="An AI chief of staff for property management teams. Koa reads your property data overnight and briefs each manager every morning on what needs attention.">
 <meta property="og:url" content="https://koa.works">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -104,12 +104,13 @@
     line-height: 1.02; letter-spacing: -0.028em;
     max-width: 14ch; margin-bottom: 28px;
   }
-  h1.hero-title em { color: var(--accent); font-weight: 700; }
+  h1.hero-title em { color: var(--accent); font-weight: inherit; font-style: normal; }
   .hero-lede {
     font-size: 19px; line-height: 1.55; color: var(--ink-soft);
     max-width: 540px; margin-bottom: 36px;
   }
   .hero-lede strong { color: var(--ink); font-weight: 500; }
+  .hero-platform { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.10em; color: var(--ink-muted); margin: -20px 0 32px; }
   .hero-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 48px; }
   .hero-cta .note { font-size: 12px; color: var(--ink-muted); font-family: var(--mono); }
   .hero-partners {
@@ -352,11 +353,13 @@
 
   /* ─── Footer ─── */
   footer { padding: 64px 0 40px; background: var(--paper-deep); border-top: 1px solid var(--rule); }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; padding-bottom: 48px; }
   .footer-col h5 { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 16px; }
   .footer-col a { display: block; font-size: 13px; color: var(--ink-soft); padding: 4px 0; transition: color 120ms ease; }
   .footer-col a:hover { color: var(--ink); }
-  .footer-lede { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-top: 14px; max-width: 32ch; }
+  .footer-lede { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-top: 14px; max-width: 34ch; }
+  .footer-col .footer-lede a { display: inline; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .nowrap { white-space: nowrap; }
   .footer-bottom { display: flex; justify-content: space-between; padding-top: 32px; border-top: 1px solid var(--rule); font-size: 11px; color: var(--ink-muted); font-family: var(--mono); }
 
   /* ─── Responsive ─── */
@@ -401,11 +404,11 @@
     <div class="nav-links">
       <a href="#what">What it does</a>
       <a href="#how">How it works</a>
-      <a href="#apply">Early access</a>
+      <a href="#apply">Pricing</a>
     </div>
     <div class="nav-cta">
-      <span class="beta-pill">Early access · 2026</span>
-      <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent">Get access</a>
+      <span class="beta-pill">Early access</span>
+      <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent">Get set up free</a>
     </div>
   </div>
 </nav>
@@ -413,16 +416,16 @@
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="line"></span> AI for commercial property owners</div>
-    <h1 class="hero-title">Your portfolio, <em>properly</em> run.</h1>
-    <p class="hero-lede">Stop starting your day in AppFolio. Koa reads your data overnight, drafts replies in your voice, and briefs you each morning on what actually needs your attention — so you stay the operator, not the inbox.</p>
+    <div class="eyebrow"><span class="line"></span> For property management teams</div>
+    <h1 class="hero-title">Stop wondering <em>what you missed.</em></h1>
+    <p class="hero-lede">Koa is an AI chief of staff for property managers. It reads your property data overnight and briefs each manager every morning on what's urgent, what's coming up, and what would otherwise slip. <strong>You decide, Koa drafts.</strong></p>
+    <p class="hero-platform">Currently works with AppFolio. More platforms coming soon.</p>
     <div class="hero-cta">
       <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn primary large">
-        Get early access
+        Get set up free
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a href="https://cal.com/jarin-tabata-ndbrzc" target="_blank" rel="noopener" class="btn large">Schedule a call →</a>
-      <span class="note">Free now · founding price locked in for life</span>
+      <span class="note">Free for 60 days · founding rate for the first 10 firms</span>
     </div>
     <!-- Product screenshot -->
     <div class="hero-visual">
@@ -500,33 +503,37 @@
   <div class="wrap">
     <div class="bloc-header">
       <div class="bloc-eyebrow">What it does</div>
-      <h2 class="bloc-title">Built for how you <em>actually work.</em></h2>
-      <p class="bloc-lede">Koa isn't trying to replace AppFolio. It sits above it — turning your operational data into daily leverage.</p>
+      <h2 class="bloc-title">Every manager starts the day knowing <em>what needs them.</em></h2>
+      <p class="bloc-lede">Koa doesn't replace AppFolio. It reads from it and gives each person on your team a short, ranked list of what to do — and drafts the emails to do it.</p>
     </div>
     <div class="capabilities">
       <div class="cap">
         <div class="num">01 / Briefing</div>
-        <h3>A prioritized read of your portfolio, <em>every morning.</em></h3>
-        <p>Koa pulls AppFolio nightly, cross-references your inbox, lease documents, and local market data, and tells you what needs attention — organized by urgent, this week, this quarter, and opportunities.</p>
+        <h3>A ranked list for each manager, <em>every morning.</em></h3>
+        <!-- CONFIRM with Craig: inbox, lease documents and market data are live inputs today -->
+        <p>Koa reads AppFolio every night, cross-references email, lease documents and local market data, and tells each manager what needs attention: urgent, this week, this quarter, and future opportunities.</p>
         <div class="detail">Pulls from · AppFolio · Gmail / Outlook / M365 · OneDrive leases · Zillow</div>
       </div>
       <div class="cap">
         <div class="num">02 / Drafts</div>
-        <h3>Replies written in <em>your voice</em>, waiting in your Drafts.</h3>
-        <p>Koa learns how you write to each counterpart — the way you open with Michael, sign off with just initials — and puts polished first drafts in your mailbox. You edit, you send, you stay in control.</p>
+        <h3>Replies in <em>each manager's voice</em>, waiting for review.</h3>
+        <!-- CONFIRM with Craig: voice is learned from 12 months of sent mail -->
+        <p>Koa learns how each person on your team writes to tenants, vendors and owners, and creates first drafts in their mailbox. Nothing goes out until someone reviews it and sends it.</p>
         <div class="detail">Trained on · your last 12 months of sent mail</div>
       </div>
       <div class="cap">
         <div class="num">03 / Ask Koa</div>
         <h3>A conversation, <em>when you need one.</em></h3>
-        <p>Ask it anything — "summarize last month's collections," "draft renewal outreach for Q3 expiries," "what did Bright Dental email about in March?" It answers with citations you can click.</p>
-        <div class="detail">Every answer sourced · audit trail by design</div>
+        <!-- CONFIRM with Craig: answers link to their sources -->
+        <p>Ask about any property, lease or work order in plain English: "summarize last month's collections," "draft renewal outreach for Q3 expiries," "what did Bright Dental email about in March?" Each answer links to its sources.</p>
+        <div class="detail">Every answer sourced · fully auditable</div>
       </div>
       <div class="cap">
         <div class="num">04 / Schedules & Workflows</div>
-        <h3>Your playbooks, <em>running automatically.</em></h3>
-        <p>Schedule any report on a recurring cadence — delinquency every Monday, vacancy summary the first of each month. Store your team's standard processes so Koa follows them without being asked.</p>
-        <div class="detail">Recurring reports · one-time scheduled · saved team playbooks</div>
+        <!-- CONFIRM with Craig: live, coming, or cut -->
+        <h3>Any workflow you need, <em>built your way.</em></h3>
+        <p>Create whatever workflows your firm needs, not just preset templates: recurring reports like delinquency every Monday, or your own step-by-step processes for renewals, move-outs and vendor follow-up. Every manager's briefing follows them.</p>
+        <div class="detail">Recurring reports · one-off reports · custom workflows</div>
       </div>
     </div>
   </div>
@@ -545,22 +552,22 @@
         <div class="how-step active" data-step="0">
           <div class="num">Step 01</div>
           <h4>Connect AppFolio & email</h4>
-          <p>Read-only OAuth. Takes 3 minutes. We never touch your books or your tenant-facing AppFolio surface.</p>
+          <p>On AppFolio Plus or Max, you create read access in AppFolio's Developer Space and we set it up with you on a short call. We never change your books or anything your tenants see.</p>
         </div>
         <div class="how-step" data-step="1">
           <div class="num">Step 02</div>
           <h4>Nightly sync & analysis</h4>
-          <p>Every night, Koa pulls the day's ledger, your inbox, your lease documents, and local market signals — ready to brief you before you open your email.</p>
+          <p>Every night, Koa reads the day's leases, payments, work orders and vacancies across your properties, ready before anyone opens their email.</p>
         </div>
         <div class="how-step" data-step="2">
           <div class="num">Step 03</div>
           <h4>Morning briefing</h4>
-          <p>By 6 AM your briefing is ready — prioritized items, drafted replies, and a conversation panel for anything you want to dig into.</p>
+          <p>By 6 AM each manager's briefing is ready: ranked items, drafted replies, and a chat panel for anything they want to dig into.</p>
         </div>
         <div class="how-step" data-step="3">
           <div class="num">Step 04</div>
-          <h4>You stay the operator</h4>
-          <p>Koa never sends on your behalf, never spends your money, never locks you into a lease term. It drafts. You decide.</p>
+          <h4>Your team decides</h4>
+          <p>Koa never sends on your behalf, never spends money, never commits to a lease term. It drafts. Your team decides.</p>
         </div>
       </div>
       <div class="how-visual">
@@ -616,13 +623,12 @@
         <div class="quote-avatar">KS</div>
         <div class="quote-person">
           <div class="name">Kevin Sakimoto</div>
-          <div class="role">Principal Owner, Pacific Gateway Properties · 200+ units</div>
+          <div class="role">Principal Owner, Pacific Gateway Properties</div>
         </div>
       </div>
       <div class="testimonial-cta">
-        <p class="nudge">Ready to see it on your portfolio?</p>
-        <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn primary">Get early access →</a>
-        <a href="https://cal.com/jarin-tabata-ndbrzc" target="_blank" rel="noopener" class="btn">Schedule a call</a>
+        <p class="nudge">Ready to see Koa at work on your portfolio?</p>
+        <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn primary">Get set up free →</a>
       </div>
     </div>
   </div>
@@ -633,37 +639,40 @@
   <div class="wrap">
     <div class="cta-block" id="apply">
       <div>
-        <div class="bloc-eyebrow">Early access · 2026</div>
-        <h2>The operating advantage your competitors <em>don't have yet.</em></h2>
+        <div class="bloc-eyebrow">Founding firms</div>
+        <h2>Join our first 10 <em>property management firms.</em></h2>
       </div>
       <div class="rhs">
-        <p>We're onboarding owner-operators now. Get the full product free during beta — and lock in founding pricing before we launch publicly.</p>
+        <p>We're onboarding a small group of property management firms now. Founding firms get Koa set up with them, a direct line to the people building it, and a say in what we build next. Use it free for 60 days; after that, a founding rate that stays the same for as long as you're with us.</p>
         <ul>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Best fit: 3+ properties, 50–500 units, on AppFolio
+            We set Koa up with you on AppFolio
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Free during beta — no credit card, no commitment
+            Direct line to the founders
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Founding price locked at signup — forever
+            A say in what we build next
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Priority support, always
+            Free for 60 days — no credit card, no commitment
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Early access to new features before general release
+            Founding rate for the first 10 firms: $0.35 per unit a month, locked for as long as you stay (portfolios up to 2,000 units)
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Best fit: management firms, mostly commercial, on AppFolio Plus or Max
           </li>
         </ul>
-        <p class="founder-note">We're <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. We built Koa because we kept watching capable operators lose hours to their inbox and miss things that cost them money. It's live, it's working, and we want it in your hands.</p>
+        <p class="founder-note">We're <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. We built Koa because we kept watching capable property managers lose hours to their inbox and miss things that cost them money. It's live with our initial customer partners, and we're ready for a few more teams.</p>
         <div class="cta-buttons">
-          <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent large">Get early access →</a>
-          <a href="https://cal.com/jarin-tabata-ndbrzc" target="_blank" rel="noopener" class="btn ghost large">Schedule a call</a>
+          <a href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener" class="btn accent large">Get set up free →</a>
         </div>
       </div>
     </div>
@@ -676,32 +685,37 @@
     <div class="faq">
       <div class="faq-intro">
         <div class="bloc-eyebrow">Common questions</div>
-        <h2>Things operators ask before signing up.</h2>
+        <h2>Things property managers ask before signing up.</h2>
       </div>
       <div class="faq-list">
         <div class="faq-item open">
           <div class="faq-q">Does Koa replace AppFolio? <span class="faq-plus">+</span></div>
-          <p class="faq-a">No. AppFolio remains your system of record. Koa reads from it and writes work back to places you already use — your email drafts folder, your task lists, your phone. Your AppFolio workflows don't change.</p>
+          <p class="faq-a">No. AppFolio stays your system of record. Koa reads from it and tells your team what needs attention, with drafts in their mailboxes. Your AppFolio workflows don't change.</p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">What does Koa send on my behalf? <span class="faq-plus">+</span></div>
-          <p class="faq-a">Nothing, unless you ask. Every email sits as a draft for you to review. Every dispatch to a vendor is queued for your approval. We're an advisor, not an autopilot.</p>
+          <div class="faq-q">Will it send anything on our behalf? <span class="faq-plus">+</span></div>
+          <p class="faq-a">No. Every communication waits for approval from someone on your team before it goes out.</p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">How does it learn my voice? <span class="faq-plus">+</span></div>
-          <p class="faq-a">On connect, Koa reads 12 months of your sent mail to model how you write to different kinds of counterparts — tenants, vendors, brokers, lenders. Drafts adapt to the recipient.</p>
+          <div class="faq-q">How does it learn each manager's voice? <span class="faq-plus">+</span></div>
+          <p class="faq-a">From each person's sent mail and the edits they make to drafts. Koa learns how they write to tenants, vendors, brokers and owners, and adapts drafts to the recipient.</p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">What data leaves my control? <span class="faq-plus">+</span></div>
-          <p class="faq-a">All data is tenant-isolated. We don't train shared models on your portfolio. Your emails, leases, and financials are not used to improve anyone else's Koa.</p>
+          <div class="faq-q">Which AppFolio plan do we need? <span class="faq-plus">+</span></div>
+          <!-- Plus confirmed (Kevin is on Plus). Still unconfirmed: Max works too, and Plus is read-only (from Propexo's docs) -->
+          <p class="faq-a">Plus or Max. Koa connects through AppFolio's own data access, which those plans include. On Plus, Koa reads but cannot write back to AppFolio.</p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Why AppFolio only? <span class="faq-plus">+</span></div>
-          <p class="faq-a">We're going deep on one system first. Yardi, MRI, and Buildium support are on the roadmap for 2027.</p>
+          <div class="faq-q">What data leaves our control? <span class="faq-plus">+</span></div>
+          <p class="faq-a">Each firm's data is kept completely separate. We don't train shared models on your data, and your emails, leases and financials are not used to improve anyone else's Koa.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Does it work with other software? <span class="faq-plus">+</span></div>
+          <p class="faq-a">AppFolio today. We're going deep on one system first and plan to add others. Tell us what you use when you sign up, and we'll prioritize it.</p>
         </div>
         <div class="faq-item">
           <div class="faq-q">What does Koa cost? <span class="faq-plus">+</span></div>
-          <p class="faq-a">Free during early access — no credit card required. Pricing launches with the public release. Operators who sign up now lock in founding pricing permanently. That price will never go up for you.</p>
+          <p class="faq-a">Free for your first 60 days, no credit card required. After that, the first 10 firms pay a founding rate of $0.35 per unit a month ($175 minimum), which never goes up for as long as they stay. The standard price is $0.50 per unit a month, with a $250 minimum. Units are counted the way AppFolio counts them. Managing more than 2,000 units? Talk to us about pricing for your portfolio.</p>
         </div>
       </div>
     </div>
@@ -721,12 +735,7 @@
           </svg>
           <span class="brand-text" style="font-size: 16px;">Koa</span>
         </a>
-        <p class="footer-lede">AI for owner-operators of commercial property. Built by <a href="https://productive.systems" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">Productive Systems</a>. Now in early access.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Product</h5>
-        <a href="#">Koa</a>
-        <a href="https://tally.so/r/EkvaQo" target="_blank">Get early access</a>
+        <p class="footer-lede">An AI chief of staff for property management teams. Built by <span class="nowrap"><a href="https://productive.systems" target="_blank" rel="noopener">Productive Systems</a>.</span> <a class="nowrap" href="https://tally.so/r/EkvaQo" target="_blank" rel="noopener">Get set up free.</a></p>
       </div>
       <div class="footer-col">
         <h5>Legal</h5>
